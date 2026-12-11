@@ -1,0 +1,11 @@
+# Copy to android/key.properties and fill in. NEVER commit the real file
+# or the .jks keystore: whoever has them can publish updates to your app,
+# and a lost keystore means you can never update it again.
+#
+# Create a keystore:
+#   keytool -genkey -v -keystore ~/campus-companion.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias campus
+storePassword=
+keyPassword=
+keyAlias=campus
+storeFile=/absolute/path/to/campus-companion.jks

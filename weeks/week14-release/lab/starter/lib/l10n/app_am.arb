@@ -1,0 +1,29 @@
+{
+  "@@locale": "am",
+
+  "appTitle": "የግቢ አጋር",
+
+  "navEvents": "ዝግጅቶች",
+  "navNotes": "ማስታወሻዎች",
+  "navProfile": "መገለጫ",
+
+  "eventsUpcoming": "የሚመጡ",
+  "eventsPast": "ያለፉ",
+
+  "notesUntitled": "(ርዕስ የለውም)",
+
+  "actionSave": "አስቀምጥ",
+  "actionCancel": "ሰርዝ",
+  "actionDelete": "አጥፋ",
+
+  "settingsTitle": "ቅንብሮች",
+  "settingsAppearance": "መልክ",
+  "settingsThemeSystem": "የስርዓቱ",
+  "settingsThemeLight": "ብሩህ",
+  "settingsThemeDark": "ጨለማ",
+  "settingsShowPastEvents": "ያለፉ ዝግጅቶችን አሳይ",
+  "settingsLanguage": "ቋንቋ",
+
+  "semanticPinNote": "ማስታወሻ ሰካ",
+  "semanticUnpinNote": "ማስታወሻ ንቀል"
+}

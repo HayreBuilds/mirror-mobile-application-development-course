@@ -1,0 +1,51 @@
+// Example: add this to android/app/build.gradle.kts to build three
+// flavours. Each gets its own applicationId suffix, so all three can be
+// installed on one phone at the same time.
+//
+//   flutter run --flavor development --dart-define=FLAVOUR=development
+//   flutter build appbundle --flavor production --dart-define=FLAVOUR=production
+
+android {
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("development") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            resValue("string", "app_name", "Campus Companion (dev)")
+        }
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".staging"
+            resValue("string", "app_name", "Campus Companion (staging)")
+        }
+        create("production") {
+            dimension = "environment"
+            resValue("string", "app_name", "Campus Companion")
+        }
+    }
+
+    // Release signing. key.properties is NOT committed; see
+    // android/key.properties.example and the week 14 notes.
+    signingConfigs {
+        create("release") {
+            val keyProperties = java.util.Properties()
+            val keyPropertiesFile = rootProject.file("key.properties")
+            if (keyPropertiesFile.exists()) {
+                keyProperties.load(keyPropertiesFile.inputStream())
+                keyAlias = keyProperties["keyAlias"] as String
+                keyPassword = keyProperties["keyPassword"] as String
+                storeFile = file(keyProperties["storeFile"] as String)
+                storePassword = keyProperties["storePassword"] as String
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true      // shrink and obfuscate the Dart-free Java/Kotlin code
+            isShrinkResources = true
+        }
+    }
+}

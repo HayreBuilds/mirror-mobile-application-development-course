@@ -1,0 +1,83 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Campus Companion",
+  "@appTitle": {
+    "description": "The name of the application, shown in the app bar and the task switcher."
+  },
+
+  "navEvents": "Events",
+  "@navEvents": { "description": "Bottom navigation label for the events feed." },
+  "navNotes": "Notes",
+  "@navNotes": { "description": "Bottom navigation label for personal notes." },
+  "navLostFound": "Lost & found",
+  "@navLostFound": { "description": "Bottom navigation label for the lost-and-found board." },
+  "navProfile": "Profile",
+  "@navProfile": { "description": "Bottom navigation label for the user's profile." },
+
+  "eventsUpcoming": "Upcoming",
+  "@eventsUpcoming": { "description": "Tab showing events that have not happened yet." },
+  "eventsPast": "Past",
+  "@eventsPast": { "description": "Tab showing events that have already happened." },
+  "eventsEmptyUpcoming": "No upcoming events",
+  "@eventsEmptyUpcoming": { "description": "Shown when the upcoming tab has nothing in it." },
+  "eventsFree": "Free",
+  "@eventsFree": { "description": "Badge on an event that costs nothing to attend." },
+
+  "notesEmpty": "No notes yet. Tap + to add one.",
+  "@notesEmpty": { "description": "Shown when the user has written no notes." },
+  "notesUntitled": "(untitled)",
+  "@notesUntitled": { "description": "Placeholder for a note whose title is empty." },
+  "notesDeleted": "Deleted \"{title}\"",
+  "@notesDeleted": {
+    "description": "Snackbar after a note is swiped away.",
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "notesCount": "{count, plural, =0{No notes} =1{1 note} other{{count} notes}}",
+  "@notesCount": {
+    "description": "Number of notes. Languages differ in how they count, so this is a plural message, not string concatenation.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "actionUndo": "Undo",
+  "@actionUndo": { "description": "Reverses the last action." },
+  "actionSave": "Save",
+  "@actionSave": { "description": "Stores what the user has entered." },
+  "actionCancel": "Cancel",
+  "@actionCancel": { "description": "Dismisses a dialog without doing anything." },
+  "actionDelete": "Delete",
+  "@actionDelete": { "description": "Removes an item permanently." },
+  "actionRetry": "Retry",
+  "@actionRetry": { "description": "Tries a failed operation again." },
+
+  "settingsTitle": "Settings",
+  "@settingsTitle": { "description": "Title of the settings screen." },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": { "description": "Section heading for theme options." },
+  "settingsThemeSystem": "System",
+  "@settingsThemeSystem": { "description": "Follow the device's light or dark setting." },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": { "description": "Always use the light theme." },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": { "description": "Always use the dark theme." },
+  "settingsShowPastEvents": "Show past events",
+  "@settingsShowPastEvents": { "description": "Whether the Past tab appears on the events feed." },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": { "description": "Section heading for the language choice." },
+  "settingsLanguageSystem": "System language",
+  "@settingsLanguageSystem": { "description": "Follow the device's language setting." },
+
+  "semanticEventCard": "{title}, {venue}, {date}",
+  "@semanticEventCard": {
+    "description": "Read aloud by a screen reader for one event card.",
+    "placeholders": {
+      "title": { "type": "String" },
+      "venue": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "semanticPinNote": "Pin note",
+  "@semanticPinNote": { "description": "Screen-reader label for the pin button." },
+  "semanticUnpinNote": "Unpin note",
+  "@semanticUnpinNote": { "description": "Screen-reader label for the unpin button." }
+}
