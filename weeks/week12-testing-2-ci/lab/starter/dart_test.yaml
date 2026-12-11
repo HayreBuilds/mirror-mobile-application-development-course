@@ -1,0 +1,7 @@
+# Tags let a test run be narrowed:
+#   flutter test -x golden      (skip golden tests, for example on a computer
+#                                that is not Linux: the images were made on Linux)
+#   flutter test -t golden      (only golden tests)
+tags:
+  golden:
+    description: Screenshot comparisons; regenerate with --update-goldens.

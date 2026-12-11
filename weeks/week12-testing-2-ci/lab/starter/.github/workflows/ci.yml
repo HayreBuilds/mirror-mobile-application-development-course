@@ -1,0 +1,83 @@
+# Continuous integration for a group project.
+#
+# Copy this file into your own repository as .github/workflows/ci.yml.
+# It runs on every push to main and every pull request. In lab 12 you
+# write the steps of the "test" job; the "build" job builds a debug APK
+# so you know the app still compiles for a device.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Analyse and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true          # caches the SDK and pub packages
+
+      - run: flutter --version
+      - run: flutter pub get
+
+      # TODO(lab): Task 4 — the steps of this job. The requirements, in
+      # this order (quick checks first, so a mistake fails early):
+      #   1. fail when a committed generated file (*.g.dart,
+      #      *.freezed.dart) is out of date, with an error message that
+      #      says which command to run;
+      #   2. fail when a file that people write is not formatted
+      #      (generated files are not checked);
+      #   3. analyse, treating infos as errors;
+      #   4. run the tests with coverage;
+      #   5. leave the generated files out of the coverage report, print
+      #      the line coverage, and fail below 60 %; keep the report as an
+      #      artifact.
+      # Then add what your golden decision needs (lab Task 3c).
+      - name: Test
+        run: flutter test
+
+  build:
+    name: Build a debug APK
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+
+# Not run here, because it needs an emulator and takes minutes:
+#
+#   integration:
+#     runs-on: macos-latest          # hardware acceleration for the emulator
+#     steps:
+#       - uses: reactivecircus/android-emulator-runner@v2
+#         with:
+#           api-level: 34
+#           script: flutter test integration_test
+#
+# Add it once your project's integration tests are stable, or run them
+# nightly with `on: schedule` instead of on every push.
