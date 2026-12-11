@@ -1,0 +1,11 @@
+{
+  "appName": "Campus Companion",
+  "version": "0.8.0",
+  "course": "Mobile Applications Development",
+  "university": "Addis Ababa University",
+  "released": "2026-10-01",
+  "credits": [
+    {"name": "Betsegaw Lemma", "role": "Instructor"},
+    {"name": "Course students", "role": "Lab contributions"}
+  ]
+}
