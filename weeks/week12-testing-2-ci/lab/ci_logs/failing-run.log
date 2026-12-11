@@ -1,0 +1,59 @@
+Workflow: CI · Job: Analyse and test · Result: failed
+Pushed commit: "Show events soonest first"
+(The student says: "flutter analyze and flutter test pass on my laptop.")
+
+This log was made by running the job's commands on a Linux computer with
+Flutter 3.47.7, and it is laid out the way the GitHub Actions page shows a
+run. The output of the set-up steps is shortened; the output of the failed
+step is complete.
+
+----------------------------------------------------------------------
+✓ Set up job
+✓ Run actions/checkout@v4
+✓ Run subosito/flutter-action@v2
+✓ Run flutter --version
+    Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git
+    Framework • revision abaf9c5237 • 2026-10-08 09:51:21 -0700
+    Engine • hash d8a2d6c768c334d53e16277f837970ffa1e2de81 (revision deb287481e)
+    Tools • Dart 3.13.5 • DevTools 2.60.0
+✓ Run flutter pub get
+    Got dependencies!
+    46 packages have newer versions incompatible with dependency constraints.
+    Try `flutter pub outdated` for more information.
+✗ Check generated files are up to date
+    Run dart run build_runner build -d
+    W These options have been removed and were ignored: --delete-conflicting-outputs
+      0s riverpod_generator on 87 inputs; integration_test/app_test.dart
+      0s riverpod_generator on 87 inputs: 1 skipped; lib/app.dart
+    W SDK language version 3.13.0 is newer than `analyzer` language version 3.11.0. Run `flutter packages upgrade`.
+      17s riverpod_generator on 87 inputs: 13 skipped, 1 same; spent 14s analyzing, 3s resolving; lib/core/theme/app_theme.dart
+      17s riverpod_generator on 87 inputs: 85 skipped, 1 output, 1 same; spent 14s analyzing, 3s resolving
+      0s freezed on 87 inputs; integration_test/app_test.dart
+      0s freezed on 87 inputs: 85 skipped, 2 no-op
+      0s json_serializable on 174 inputs; integration_test/app_test.dart
+      1s json_serializable on 174 inputs: 96 skipped, 13 no-op; test/app_test.freezed.dart
+      1s json_serializable on 174 inputs: 145 skipped, 29 no-op; spent 1s analyzing
+      0s drift_dev on 696 inputs; integration_test/app_test.dart
+      0s drift_dev on 696 inputs: 609 skipped, 58 same, 29 no-op
+      0s source_gen:combining_builder on 348 inputs; integration_test/app_test.dart
+      0s source_gen:combining_builder on 348 inputs: 346 skipped, 1 output, 1 same
+      Built with build_runner/aot in 20s; wrote 62 outputs.
+    diff --git a/lib/features/events/data/events_providers.g.dart b/lib/features/events/data/events_providers.g.dart
+    index 037c06b..8d32165 100644
+    --- a/lib/features/events/data/events_providers.g.dart
+    +++ b/lib/features/events/data/events_providers.g.dart
+    @@ -38,7 +38,7 @@ final class EventsProvider extends $AsyncNotifierProvider<Events, List<Event>> {
+       Events create() => Events();
+     }
+     
+    -String _$eventsHash() => r'0a3ab7a504f49857b0b1219d60a8d11af31add4b';
+    +String _$eventsHash() => r'85d462653541cc7d6c2b297d546f386b9b527369';
+     
+     /// All events, loaded from the repository. An AsyncNotifier since week 9
+     /// so the feed can be changed (create, delete) as well as read.
+    Error: Generated files are out of date. Run: dart run build_runner build -d
+    Error: Process completed with exit code 1.
+- Check formatting           (skipped)
+- Analyse                    (skipped)
+- Test with coverage         (skipped)
+- Check coverage             (skipped)

@@ -1,0 +1,50 @@
+# The week 12 lecture example: a CI workflow for the course's REST backend
+# (backend/), written as if the backend were its own repository with this
+# file at .github/workflows/ci.yml. It is a Dart server, not a Flutter app,
+# so its checks differ from the ones your app needs. (In the course
+# repository, the backend is tested by .github/workflows/ci.yml.)
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Format, analyse and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The Flutter SDK contains Dart, so the app and the backend pin one
+      # version in the same way.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+
+      - run: dart pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyse
+        run: dart analyze --fatal-infos
+
+      # `dart test` can write an lcov report itself.
+      - name: Test with coverage
+        run: dart test --coverage-path=coverage/lcov.info
+
+      # In lcov.info, each file has an LF line (lines found) and an LH
+      # line (lines hit). The backend has no generated files.
+      - name: Check coverage
+        run: |
+          percent=$(awk -F: '/^LF:/ { found += $2 } /^LH:/ { hit += $2 }
+            END { printf "%.1f", 100 * hit / found }' coverage/lcov.info)
+          echo "Line coverage: $percent%"
+          awk -v p="$percent" 'BEGIN { exit (p >= 80) ? 0 : 1 }' || {
+            echo "::error::Coverage $percent% is below the required 80%"
+            exit 1
+          }

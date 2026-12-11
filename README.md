@@ -34,7 +34,7 @@ its lecture.
 | 9 | Networking and REST | [notes](weeks/week09-networking/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week09/) · [lab](weeks/week09-networking/lab/README.md) · [quiz](weeks/week09-networking/quiz.md) |
 | 10 | Firebase | [notes](weeks/week10-firebase/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week10/) · [lab](weeks/week10-firebase/lab/README.md) · [quiz](weeks/week10-firebase/quiz.md) |
 | 11 | Device features | [notes](weeks/week11-device-features/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week11/) · [lab](weeks/week11-device-features/lab/README.md) · [quiz](weeks/week11-device-features/quiz.md) |
-| 12 | Testing II, CI, quality | *available before the lecture* |
+| 12 | Testing II, CI, quality | [notes](weeks/week12-testing-2-ci/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week12/) · [lab](weeks/week12-testing-2-ci/lab/README.md) · [quiz](weeks/week12-testing-2-ci/quiz.md) |
 | 13 | Responsible AI | *available before the lecture* |
 | 14 | Release, accessibility, i18n | *available before the lecture* |
 
