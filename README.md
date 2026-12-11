@@ -36,7 +36,7 @@ its lecture.
 | 11 | Device features | [notes](weeks/week11-device-features/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week11/) · [lab](weeks/week11-device-features/lab/README.md) · [quiz](weeks/week11-device-features/quiz.md) |
 | 12 | Testing II, CI, quality | [notes](weeks/week12-testing-2-ci/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week12/) · [lab](weeks/week12-testing-2-ci/lab/README.md) · [quiz](weeks/week12-testing-2-ci/quiz.md) |
 | 13 | Responsible AI | [notes](weeks/week13-responsible-ai/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week13/) · [lab](weeks/week13-responsible-ai/lab/README.md) · [quiz](weeks/week13-responsible-ai/quiz.md) |
-| 14 | Release, accessibility, i18n | *available before the lecture* |
+| 14 | Release, accessibility, i18n | [notes](weeks/week14-release/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week14/) · [lab](weeks/week14-release/lab/README.md) · [quiz](weeks/week14-release/quiz.md) |
 
 ## Guides
 
