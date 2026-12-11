@@ -33,7 +33,7 @@ its lecture.
 | 8 | Local persistence · mid exam | [notes](weeks/week08-persistence/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week08/) · [lab](weeks/week08-persistence/lab/README.md) · [quiz](weeks/week08-persistence/quiz.md) |
 | 9 | Networking and REST | [notes](weeks/week09-networking/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week09/) · [lab](weeks/week09-networking/lab/README.md) · [quiz](weeks/week09-networking/quiz.md) |
 | 10 | Firebase | [notes](weeks/week10-firebase/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week10/) · [lab](weeks/week10-firebase/lab/README.md) · [quiz](weeks/week10-firebase/quiz.md) |
-| 11 | Device features | *available before the lecture* |
+| 11 | Device features | [notes](weeks/week11-device-features/README.md) · [slides](https://betsegawlemma.github.io/mobile-application-development-course/week11/) · [lab](weeks/week11-device-features/lab/README.md) · [quiz](weeks/week11-device-features/quiz.md) |
 | 12 | Testing II, CI, quality | *available before the lecture* |
 | 13 | Responsible AI | *available before the lecture* |
 | 14 | Release, accessibility, i18n | *available before the lecture* |
