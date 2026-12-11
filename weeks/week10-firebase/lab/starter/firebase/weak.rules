@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Lab 10, Task 5a: a classmate's rules for the lost-and-found board.
+// They are weaker than they look. Read them; do not deploy them.
+// Run the tests against this file with:
+//   firebase emulators:exec --only firestore "npm run test:weak"
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /lost_found/{itemId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.status in ['lost', 'found', 'returned'];
+
+      allow update: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == resource.data.authorUid;
+
+      allow delete: if signedIn()
+        && resource.data.authorUid == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
